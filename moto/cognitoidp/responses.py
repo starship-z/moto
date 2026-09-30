@@ -13,6 +13,7 @@ from .models import (
     cognitoidp_backends,
     find_account_region_by_value,
 )
+from .utils import issuer_url
 
 
 class CognitoIdpResponse(BaseResponse):
@@ -668,7 +669,7 @@ class CognitoIdpOpenIdConfigurationResponse(BaseResponse):
         # The issuer has to match the "iss" claim of the tokens Moto hands out.
         # The JWKS URI is relative to wherever this request was made, so that
         # it can be reached in ServerMode as well.
-        issuer = f"https://cognito-idp.{region}.amazonaws.com/{pool_id}"
+        issuer = issuer_url(region, pool_id)
         document = {
             "issuer": issuer,
             "jwks_uri": f"{url.scheme}://{url.netloc}/{pool_id}/.well-known/jwks.json",
