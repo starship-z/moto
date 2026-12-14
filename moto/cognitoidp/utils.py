@@ -31,7 +31,7 @@ def issuer_url(region: str, user_pool_id: str) -> str:
     """
     base_url = get_cognito_idp_issuer_base_url()
     if base_url:
-        return f"{base_url}/{user_pool_id}"
+        return f"{base_url.rstrip('/')}/{user_pool_id}"
     return f"https://cognito-idp.{region}.amazonaws.com/{user_pool_id}"
 
 

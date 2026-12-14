@@ -20,7 +20,7 @@ from joserfc import jwk, jws, jwt
 
 import moto.cognitoidp.models
 from moto import mock_aws, settings
-from moto.cognitoidp.utils import create_id
+from moto.cognitoidp.utils import create_id, issuer_url
 from moto.core import DEFAULT_ACCOUNT_ID as ACCOUNT_ID
 from moto.core import set_initial_no_auth_action_count
 from moto.utilities.utils import load_resource
@@ -3606,6 +3606,16 @@ def test_token_issuer_override():
     assert id_claims["iss"] == issuer
     access_claims = jwt.decode(outputs["access_token"], json_web_key, ["RS256"]).claims
     assert access_claims["iss"] == issuer
+
+
+@mock.patch.dict(
+    os.environ, {"MOTO_COGNITO_IDP_ISSUER_BASE_URL": "http://localhost:5000/"}
+)
+def test_issuer_override_with_trailing_slash():
+    assert (
+        issuer_url("us-west-2", "us-west-2_abc123")
+        == "http://localhost:5000/us-west-2_abc123"
+    )
 
 
 @mock_aws
